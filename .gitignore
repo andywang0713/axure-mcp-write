@@ -1,0 +1,12 @@
+/.dotnet/
+/dist/
+bin/
+obj/
+.DS_Store
+*.log
+*.rp
+*.rplib
+*.rpteam
+.env
+.env.*
+mcp-write-server.json

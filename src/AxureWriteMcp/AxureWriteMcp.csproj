@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>AxureWriteMcp</AssemblyName>
+    <RootNamespace>AxureWriteMcp</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/_/src/AxureWriteMcp</PathMap>
+    <!-- Default Mac Axure path for compile-time MCP SDK references; override via -p:AxureAppDir=... on Windows/custom paths -->
+    <AxureAppDir Condition="'$(AxureAppDir)' == ''">/Applications/Axure RP 11.app/Contents/MacOS</AxureAppDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ModelContextProtocol">
+      <HintPath>$(AxureAppDir)/ModelContextProtocol.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ModelContextProtocol.Core">
+      <HintPath>$(AxureAppDir)/ModelContextProtocol.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ModelContextProtocol.AspNetCore">
+      <HintPath>$(AxureAppDir)/ModelContextProtocol.AspNetCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
